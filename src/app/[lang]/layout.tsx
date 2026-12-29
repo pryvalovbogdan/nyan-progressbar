@@ -1,7 +1,7 @@
 import { getDictionary, hasLocale, locales } from '@/i18n';
 import type { Locale } from '@/i18n';
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
-import { Footer, Header } from '@widgets';
+import { Footer, Header, Snowfall } from '@widgets';
 import { ThemeProvider } from 'next-themes';
 import { Geist } from 'next/font/google';
 import { notFound } from 'next/navigation';
@@ -54,6 +54,7 @@ export default async function LocaleLayout({
             <main className="flex-1">{children}</main>
             <Footer labels={dict.footer} lang={locale} />
           </div>
+          <Snowfall />
           <CookieBanner labels={dict.cookieConsent} privacyHref={`/${locale}/privacy`} />
           <Toaster />
         </ThemeProvider>

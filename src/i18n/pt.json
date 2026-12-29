@@ -356,7 +356,13 @@
     "sections": {
       "kitties": "Gatinhos",
       "doggies": "Cachorrinhos",
-      "buddies": "Amiguinhos"
+      "buddies": "Amiguinhos",
+      "winter": "Inverno"
+    },
+    "themes": {
+      "heading": "Tema",
+      "default": "Clássico",
+      "winter": "Inverno"
     }
   },
   "preview": {

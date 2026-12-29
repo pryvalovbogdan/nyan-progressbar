@@ -356,7 +356,13 @@
     "sections": {
       "kitties": "Kucing imut",
       "doggies": "Anjing imut",
-      "buddies": "Sobat"
+      "buddies": "Sobat",
+      "winter": "Musim dingin"
+    },
+    "themes": {
+      "heading": "Tema",
+      "default": "Bawaan",
+      "winter": "Musim dingin"
     }
   },
   "preview": {

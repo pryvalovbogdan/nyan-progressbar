@@ -356,7 +356,13 @@
     "sections": {
       "kitties": "Котики",
       "doggies": "Песики",
-      "buddies": "Друзяки"
+      "buddies": "Друзяки",
+      "winter": "Зима"
+    },
+    "themes": {
+      "heading": "Тема",
+      "default": "Стандартна",
+      "winter": "Зима"
     }
   },
   "preview": {

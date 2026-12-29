@@ -16,7 +16,7 @@ export function ScrubberCard({ cat, disabled = false, tooltip, onSelect, isMainP
     if (isDisabled) return;
 
     setSelectedCat(cat.src);
-    trackEvent('cat_select', { cat_name: cat.src.replace('.gif', '') });
+    trackEvent('cat_select', { cat_name: cat.src.replace('.gif', ''), section: cat.section });
 
     onSelect?.(cat.src);
   }

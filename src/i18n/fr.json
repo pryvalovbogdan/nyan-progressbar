@@ -356,7 +356,13 @@
     "sections": {
       "kitties": "Chatons",
       "doggies": "Toutous",
-      "buddies": "Copains"
+      "buddies": "Copains",
+      "winter": "Hiver"
+    },
+    "themes": {
+      "heading": "Thème",
+      "default": "Classique",
+      "winter": "Hiver"
     }
   },
   "preview": {

@@ -80,6 +80,7 @@ export function HomeView({ dict, lang }: IHomeViewProps) {
           <ScrubberGallery
             uploadLabel={dict.customizer.uploadGif}
             sectionLabels={dict.customizer.sections}
+            themeLabels={dict.customizer.themes}
             isMainPage
           />
           <div className="lg:sticky lg:top-20">

@@ -256,3 +256,27 @@
   animation: heart-float var(--heart-duration, 1.4s) ease-out var(--heart-delay, 0ms) forwards;
   filter: drop-shadow(0 0 4px currentcolor);
 }
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -5vh, 0);
+  }
+
+  50% {
+    transform: translate3d(var(--flake-drift), 50vh, 0) rotate(180deg);
+  }
+
+  100% {
+    transform: translate3d(0, 105vh, 0) rotate(360deg);
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: 0;
+  left: var(--flake-x);
+  width: var(--flake-size);
+  height: var(--flake-size);
+  opacity: var(--flake-opacity);
+  animation: snow-fall var(--flake-duration) linear var(--flake-delay) infinite;
+}

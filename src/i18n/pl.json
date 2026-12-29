@@ -356,7 +356,13 @@
     "sections": {
       "kitties": "Kotki",
       "doggies": "Pieski",
-      "buddies": "Kumple"
+      "buddies": "Kumple",
+      "winter": "Zima"
+    },
+    "themes": {
+      "heading": "Motyw",
+      "default": "Domyślny",
+      "winter": "Zima"
     }
   },
   "preview": {

@@ -356,7 +356,13 @@
     "sections": {
       "kitties": "Kätzchen",
       "doggies": "Hündchen",
-      "buddies": "Kumpels"
+      "buddies": "Kumpels",
+      "winter": "Winter"
+    },
+    "themes": {
+      "heading": "Thema",
+      "default": "Standard",
+      "winter": "Winter"
     }
   },
   "preview": {

@@ -356,7 +356,13 @@
     "sections": {
       "kitties": "Kuting",
       "doggies": "Tuta",
-      "buddies": "Barkada"
+      "buddies": "Barkada",
+      "winter": "Taglamig"
+    },
+    "themes": {
+      "heading": "Tema",
+      "default": "Default",
+      "winter": "Taglamig"
     }
   },
   "preview": {

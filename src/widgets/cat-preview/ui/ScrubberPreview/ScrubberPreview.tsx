@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 
+import { getBarTheme } from '@entities/cat';
 import { useCustomizerStore } from '@features/customizer';
 import { useReducedMotion } from '@shared/hooks/useReducedMotion';
 
@@ -10,7 +11,8 @@ import type { IScrubberPreviewProps } from './types';
 const VIDEO_ID = 'Ufzk5xf8Rho';
 
 export function ScrubberPreview({ labels, disabled = false }: IScrubberPreviewProps) {
-  const { selectedCat, customGif, height, top } = useCustomizerStore();
+  const { selectedCat, customGif, height, top, barTheme } = useCustomizerStore();
+  const { bar } = getBarTheme(barTheme);
   const reducedMotion = useReducedMotion();
   const imgSrc = selectedCat === '__custom__' && customGif ? customGif : `/cats/${selectedCat}`;
   const progress = 42;
@@ -33,10 +35,29 @@ export function ScrubberPreview({ labels, disabled = false }: IScrubberPreviewPr
 
         <div className="gradient-overlay-top absolute bottom-0 left-0 right-0 px-3 pb-3 space-y-1 pointer-events-none">
           <div className="relative h-[3px] w-full bg-zinc-500/60 rounded-full">
-            <div
-              className="gradient-rainbow-h absolute top-0 left-0 h-full rounded-full"
-              style={{ width: `${progress}%` }}
-            />
+            {bar ? (
+              <>
+                {!reducedMotion && (
+                  <div
+                    className="absolute inset-x-0 -top-1 h-2.5 bg-repeat-x"
+                    style={{ backgroundImage: `url(${bar.sky})`, backgroundSize: 'auto 100%' }}
+                  />
+                )}
+                <div
+                  className="absolute left-0 -top-1 h-2.5"
+                  style={{
+                    width: `${progress}%`,
+                    backgroundImage: `url(${bar.rainbow})`,
+                    backgroundSize: '100% 100%',
+                  }}
+                />
+              </>
+            ) : (
+              <div
+                className="gradient-rainbow-h absolute top-0 left-0 h-full rounded-full"
+                style={{ width: `${progress}%` }}
+              />
+            )}
 
             <div className="absolute -translate-x-1/2" style={{ left: `${progress}%`, top: `${top}px` }}>
               <Image
