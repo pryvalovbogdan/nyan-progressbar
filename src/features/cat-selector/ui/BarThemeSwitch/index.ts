@@ -1,0 +1,1 @@
+export { BarThemeSwitch } from './BarThemeSwitch';

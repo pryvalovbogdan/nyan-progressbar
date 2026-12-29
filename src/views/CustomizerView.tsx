@@ -45,6 +45,7 @@ export async function CustomizerView({ dict, lang }: ICustomizerViewProps) {
             installTooltip={c.installTooltip}
             uploadLabel={dict.customizer.uploadGif}
             sectionLabels={dict.customizer.sections}
+            themeLabels={dict.customizer.themes}
           />
           <div className="lg:sticky lg:top-20">
             <CustomizerPanel

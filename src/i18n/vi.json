@@ -356,7 +356,13 @@
     "sections": {
       "kitties": "Mèo con",
       "doggies": "Cún con",
-      "buddies": "Bạn nhỏ"
+      "buddies": "Bạn nhỏ",
+      "winter": "Mùa đông"
+    },
+    "themes": {
+      "heading": "Chủ đề",
+      "default": "Mặc định",
+      "winter": "Mùa đông"
     }
   },
   "preview": {

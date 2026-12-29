@@ -3,20 +3,27 @@
 import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 
-import { catSections, catsList } from '@entities/cat';
+import { catsList, orderSections } from '@entities/cat';
 import { useCustomizerStore } from '@features/customizer';
 import { useExtensionDetected } from '@shared/hooks/useExtensionDetected';
 import { trackEvent } from '@shared/lib/analytics';
 import { getExtensionState, sendToExtension } from '@shared/lib/extensionBridge';
 
+import { BarThemeSwitch } from '../BarThemeSwitch';
 import { ScrubberCard } from '../ScrubberCard';
 import type { IScrubberGalleryProps } from './types';
 
-export function ScrubberGallery({ installTooltip, uploadLabel, sectionLabels, isMainPage }: IScrubberGalleryProps) {
+export function ScrubberGallery({
+  installTooltip,
+  uploadLabel,
+  sectionLabels,
+  themeLabels,
+  isMainPage,
+}: IScrubberGalleryProps) {
   const detected = useExtensionDetected();
   const disabled = !detected;
   const extensionActive = detected;
-  const { customGif, setCustomGif, loadCustomGif, selectedCat, setSelectedCat, setHeight, setTop } =
+  const { customGif, setCustomGif, loadCustomGif, selectedCat, setSelectedCat, setHeight, setTop, barTheme } =
     useCustomizerStore();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const isCustomSelected = selectedCat === '__custom__';
@@ -85,7 +92,9 @@ export function ScrubberGallery({ installTooltip, uploadLabel, sectionLabels, is
 
   return (
     <div className="space-y-8">
-      {catSections.map((section, index) => (
+      <BarThemeSwitch labels={themeLabels} />
+
+      {orderSections(barTheme).map(section => (
         <section key={section.id} className="space-y-3">
           <div className="flex items-center gap-2.5">
             <Image
@@ -101,7 +110,7 @@ export function ScrubberGallery({ installTooltip, uploadLabel, sectionLabels, is
           </div>
 
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
-            {index === 0 && (
+            {section.id === 'kitties' && (
               <>
                 <div className="relative">
                   <input
@@ -171,7 +180,9 @@ export function ScrubberGallery({ installTooltip, uploadLabel, sectionLabels, is
                   disabled={disabled}
                   isMainPage={isMainPage}
                   tooltip={disabled ? installTooltip : undefined}
-                  onSelect={extensionActive ? src => sendToExtension('SELECT_CAT', { src }) : undefined}
+                  onSelect={
+                    extensionActive && !section.previewOnly ? src => sendToExtension('SELECT_CAT', { src }) : undefined
+                  }
                 />
               ))}
           </div>

@@ -4,6 +4,9 @@ export const catSections: CatSection[] = [
   { id: 'kitties', icon: 'orange-cat-dancing.gif' },
   { id: 'doggies', icon: 'pug-running.gif' },
   { id: 'buddies', icon: 'purple-bat.gif' },
+  // Drop previewOnly once the winter release is live in the stores: older versions
+  // would save an unknown GIF and show a broken image on YouTube.
+  { id: 'winter', icon: 'snowman-jump.gif', previewOnly: true },
 ];
 
 export const catsData: Record<string, CatEntry> = {
@@ -152,6 +155,57 @@ export const catsData: Record<string, CatEntry> = {
     section: 'buddies',
     styles: { height: '36px', top: '-20px', topHover: '-23px', topMusic: '-9px' },
   },
+  'snowman-jump.gif': {
+    src: 'snowman-jump.gif',
+    section: 'winter',
+    styles: { height: '42px', top: '-23px', topHover: '-26px', topMusic: '-12px' },
+  },
+  'snowman-melting.gif': {
+    src: 'snowman-melting.gif',
+    section: 'winter',
+    styles: { height: '36px', top: '-20px', topHover: '-23px', topMusic: '-9px' },
+  },
+  'penguin-slide.gif': {
+    src: 'penguin-slide.gif',
+    section: 'winter',
+    styles: { height: '32px', top: '-18px', topHover: '-21px', topMusic: '-7px' },
+  },
+  'penguin-spin.gif': {
+    src: 'penguin-spin.gif',
+    section: 'winter',
+    styles: { height: '36px', top: '-20px', topHover: '-23px', topMusic: '-9px' },
+  },
+  'penguin-ice-cream.gif': {
+    src: 'penguin-ice-cream.gif',
+    section: 'winter',
+    styles: { height: '36px', top: '-20px', topHover: '-23px', topMusic: '-9px' },
+  },
+  'penguin-candy-cane.gif': {
+    src: 'penguin-candy-cane.gif',
+    section: 'winter',
+    styles: { height: '30px', top: '-17px', topHover: '-20px', topMusic: '-6px' },
+  },
+  'wolf-howl.gif': {
+    src: 'wolf-howl.gif',
+    section: 'winter',
+    styles: { height: '36px', top: '-20px', topHover: '-23px', topMusic: '-9px' },
+  },
+  'wolf-moonlight.gif': {
+    src: 'wolf-moonlight.gif',
+    section: 'winter',
+    styles: { height: '36px', top: '-20px', topHover: '-23px', topMusic: '-9px' },
+  },
+  'gift-box.gif': {
+    src: 'gift-box.gif',
+    section: 'winter',
+    styles: { height: '34px', top: '-19px', topHover: '-22px', topMusic: '-8px' },
+  },
 };
 
 export const catsList = Object.values(catsData);
+
+export function isPreviewOnlyCat(src: string): boolean {
+  const section = catsData[src]?.section;
+
+  return catSections.some(({ id, previewOnly }) => id === section && previewOnly);
+}

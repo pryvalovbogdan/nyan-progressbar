@@ -10,14 +10,14 @@ import { Label, Slider } from '@shared/ui';
 import type { ICustomizerPanelProps } from './types';
 
 export function CustomizerPanel({ labels, previewLabels, isMainPage }: ICustomizerPanelProps) {
-  const { height, top, setHeight, setTop } = useCustomizerStore();
+  const { height, top, previewOnly, setHeight, setTop } = useCustomizerStore();
   const detected = useExtensionDetected();
   const disabled = detected === false;
   const extensionActive = detected === true;
   const isDisabled = disabled && !isMainPage;
 
   function updateStyles(next: { height: number; top: number }) {
-    if (extensionActive) sendToExtension('UPDATE_CUSTOM_CAT_STYLES', { styles: next });
+    if (extensionActive && !previewOnly) sendToExtension('UPDATE_CUSTOM_CAT_STYLES', { styles: next });
   }
 
   return (

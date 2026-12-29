@@ -365,7 +365,13 @@
     "sections": {
       "kitties": "Mačičky",
       "doggies": "Psíčkovia",
-      "buddies": "Kamoši"
+      "buddies": "Kamoši",
+      "winter": "Zima"
+    },
+    "themes": {
+      "heading": "Téma",
+      "default": "Predvolená",
+      "winter": "Zima"
     }
   },
   "preview": {

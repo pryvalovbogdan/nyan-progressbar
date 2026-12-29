@@ -9,4 +9,5 @@ export * from './how-to-sidebar';
 export * from './popular-cats';
 export * from './release-reviews';
 export * from './reviews';
+export * from './snowfall';
 export * from './stats';
